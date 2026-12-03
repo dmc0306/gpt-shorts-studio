@@ -1,0 +1,19 @@
+name: Inspect batch test fixture
+on:
+  push:
+    branches: [fix/android-batch-50-tests]
+    paths: ['.github/workflows/inspect-batch-fixture.yml']
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import zipfile
+          z=zipfile.ZipFile('shorts-studio-source.zip')
+          for n in ['test/auto_batch_ui_test.dart','lib/discovery_store.dart']:
+              print('=== SOURCE',n)
+              for i,l in enumerate(z.read(n).decode().splitlines()):print(f'{i+1}: {l}')
+          PY
