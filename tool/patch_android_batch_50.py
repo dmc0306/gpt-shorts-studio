@@ -78,6 +78,20 @@ rep(p,"withTimeoutOrNull(42*60*1000L)","withTimeoutOrNull((if(queueMode)180L els
 for p in ["test/auto_batch_ui_test.dart","test/youtube_integration_ui_test.dart"]:
     s=get(p).replace("영상 5개 자동 제작","영상 50개 자동 제작").replace("후보 5개 먼저 보기","후보 50개 먼저 보기")
     put(p,s)
+# Exercise the actual 50-item stopping condition with sufficient cached
+# fixtures; the preview tests must never need a real search request.
+p="test/auto_batch_ui_test.dart"
+rep(p,"only exports the missing fifth video","only exports the missing fiftieth video")
+rep(p,"'saved':4,'items':[for(var i=0;i<4;i++)","'saved':49,'items':[for(var i=0;i<49;i++)")
+rep(p,"expect(latest?['saved'],5);","expect(latest?['saved'],50);")
+rep(p,"preview prepares five originals","preview prepares fifty originals")
+rep(p,"for(var i=0;i<5;i++)Clip(id:'p$i'","for(var i=0;i<50;i++)Clip(id:'p$i'")
+rep(p,"for(var i=0;i<10;i++)Clip(id:'cute$i'","for(var i=0;i<55;i++)Clip(id:'cute$i'")
+rep(p,"for(var i=0;i<10;i++)VideoCandidate(clips[i].url,i<5?","for(var i=0;i<55;i++)VideoCandidate(clips[i].url,i<50?")
+rep(p,"expect(latest?['previewCount'],5,","expect(latest?['previewCount'],50,",2)
+rep(p,"expect(scans,5);","expect(scans,50);")
+rep(p,"find.text('1 / 5개')","find.text('1 / 50개')")
+rep(p,"i<250;i++","i<500;i++",3)
 # Guard the target, search/processing budget and unchanged daily mode.
 s=get("lib/auto_batch.dart")
 assert "processed<600" in s and "searchRound<90" in s and "previewCount<50" in s
