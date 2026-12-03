@@ -1,0 +1,28 @@
+name: Inspect batch limits
+on:
+  push:
+    branches: [feat/android-batch-50]
+    paths: ['.github/workflows/inspect-batch-limits.yml']
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import zipfile,re
+          z=zipfile.ZipFile('shorts-studio-source.zip')
+          for n in z.namelist():
+              if n.startswith(('lib/','native/android/','test/')) and n.endswith(('.dart','.kt')):
+                  s=z.read(n).decode()
+                  if n in ['lib/auto_batch.dart','lib/daily_headless_runner.dart','lib/discovery.dart','lib/daily_local_settings.dart','lib/auto_batch_store.dart','native/android/AndroidHeadlessDailyRunner.kt','lib/youtube_batch_publish_screen.dart'] or re.search(r'5개 자동 제작|최대 5개|saved.?[<>]=?.?5|savedCount.?[<>]=?.?5|target.?=.?5|/5 저장|/5개',s):
+                      print('=== SOURCE',n)
+                      lines=s.splitlines()
+                      if n in ['lib/auto_batch.dart','lib/daily_headless_runner.dart','lib/discovery.dart','lib/auto_batch_store.dart','native/android/AndroidHeadlessDailyRunner.kt']:
+                          for i,l in enumerate(lines): print(f'{i+1}: {l}')
+                      else:
+                          for i,l in enumerate(lines):
+                              if re.search(r'5개|50개|/5|limit|target|timeout|시간|savedCount|batch',l,re.I):print(f'{i+1}: {l[:1000]}')
+          print('VERSION',z.read('pubspec.yaml').decode().split('version:')[1].splitlines()[0])
+          PY
