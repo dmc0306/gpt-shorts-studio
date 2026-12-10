@@ -47,7 +47,7 @@ rep(p,'            "batchStart" ->', '''            "youtubeBatchStart" -> {
             "batchStart" ->''')
 rep(p,'BatchService.onStop=null;stopService(Intent(this,BatchService::class.java));','BatchService.onStop=null;stopService(Intent(this,BatchService::class.java));if(YouTubeUploadService.requested){YouTubeUploadService.requestStop();stopService(Intent(this,YouTubeUploadService::class.java))};')
 p="lib/youtube_batch_publish_screen.dart"
-rep(p,"import 'package:flutter/material.dart';","import 'dart:async';\nimport 'package:flutter/material.dart';\nimport 'youtube_batch_background.dart';")
+rep(p,"import 'package:flutter/material.dart';","import 'dart:async';\nimport 'package:flutter/material.dart';\nimport 'youtube_batch_background.dart';\nimport 'bridge.dart';")
 rep(p,"/// Uploads finished MP4s while this screen remains active, creating YouTube\n/// server-side publishAt schedules. No claim of offline/background uploading.","/// Uploads selected MP4s with a user-started foreground service on Home/lock.")
 rep(p,"  final youtube=YouTube.instance;","  final youtube=YouTube.instance;\n  final background=YouTubeBatchBackground();")
 rep(p,"  bool loading=true,running=false,cancelRequested=false,needsReconnect=false;","  bool loading=true,running=false,cancelRequested=false,needsReconnect=false,preparing=false;")

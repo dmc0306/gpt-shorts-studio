@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'model.dart';
+import 'bridge.dart';
 
 /// Keeps UI-owned transfers alive on Home/lock, without replay after death.
 class YouTubeBatchBackground {
